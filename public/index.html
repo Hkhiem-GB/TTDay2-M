@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Pop Music</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar-left">
+            <div class="logo">LIST<span style="color:var(--primary)"> ROSÉ</span></div>
+            <ul class="menu">
+                <li class="active"><i class="fas fa-home"></i> Trang Chủ</li>
+                <li><i class="fas fa-search"></i> Tìm Kiếm</li>
+                <li><i class="fas fa-libraly"></i> Thư Viện</li>
+            </ul>
+
+            <div class="divider"></div>
+
+<!--            <div class="followed-artists">-->
+<!--                <h3>Nghệ sĩ quan tâm</h3>-->
+<!--                <div class="artists-item"><i class="fas fa-user-circle"></i> Sơn Tùng M-TP</div>-->
+<!--                <div class="artists-item"><i class="fas fa-user-circle"></i> Hiếu Thứ Hai</div>-->
+<!--                <div class="artists-item"><i class="fas fa-user-circle"></i> Dương Domic</div>-->
+<!--                <div class="artists-item"><i class="fas fa-user-circle"></i> Bùi Công Nam</div>-->
+<!--                <div class="artists-item"><i class="fas fa-user-circle"></i> Noo Phương Thịnh</div>-->
+<!--                <div class="artists-item"><i class="fas fa-user-circle"></i> Thanh Hưng</div>-->
+<!--            </div>-->
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                <div class="user-profile">Lý Hoàng Khiêm</div>
+            </header>
+
+            <div class="playlist-header">
+                <img src="https://e0.pxfuel.com/wallpapers/425/677/desktop-wallpaper-rose-blackpink-kpop.jpg" alt="Rosé">
+                <div class="playlist-info">
+                    <p>Playlist Công Khai</p>
+                    <h1>ROSÉ</h1>
+                    <p>Những bản hit của ROSÉ.</p>
+                </div>
+            </div>
+
+            <div class="song-list-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tên Bài Hát</th>
+                        <th>Nghệ sĩ</th>
+                        <th><i class="far fa-clock"></i></th>
+                    </tr>
+                    </thead>
+                    <tbody id="song-list-body">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <aside class="sidebar-right">
+            <h3>Đang phát</h3>
+
+            <div class="now-playing-card">
+                <img id="np-image" src="https://via.placeholder.com/300/1e272e/ffffff?text=Music" alt="Song Art">
+                <div class="np-info">
+                    <h2 id="np-title">Chọn bài hát...</h2>
+                    <p id="np-artist">---</p>
+                </div>
+                <button class="like-btn"><i class="far fa-heart"></i></button>
+            </div>
+
+            <div class="lyrics-box">
+                <h4>Lời bài hát</h4>
+                <p id="np-lyrics">Chưa có bài hát nào được chọn.</p>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <i class="fas fa-step-backward"></i>
+                    <div class="play-pause"><i class="fas fa-play"></i></div>
+                    <i class="fas fa-step-forward"></i>
+                </div>
+                <div class="progress-bar"><div class="progress"></div></div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
