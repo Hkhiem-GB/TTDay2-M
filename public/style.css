@@ -43,16 +43,21 @@ body { background-color: var(--bg-dark); color: var(--text-white); overflow: hid
 }
 .menu li {
     list-style: none;
-    padding: 10px 0;
-    color: var(--text-gray);
+    padding: 12px 0;       /* Khoảng cách trên dưới */
+    color: #b3b3b3;        /* MÀU XÁM (Giống chữ Thư Viện) */
     cursor: pointer;
     font-size: 16px;
-    transition: 0.3s;
+    font-weight: 500;      /* Độ đậm vừa phải */
+    transition: all 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+    display: flex;         /* Để căn chỉnh icon và chữ */
+    align-items: center;
 }
 .menu li:hover, .menu li.active {
-    color: var(--text-white);
-    font-weight: bold;
+    color: #ffffff;        /* Chuyển sang MÀU TRẮNG */
+    font-weight: bold;     /* Chữ đậm hơn chút cho nổi bật */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Thêm chút hiệu ứng phát sáng */
 }
+
 .menu i {
     margin-right: 10px;
     width: 20px;
@@ -101,24 +106,69 @@ body { background-color: var(--bg-dark); color: var(--text-white); overflow: hid
     font-size: 40px;
     margin: 10px 0;
 }
-
+.song-info {
+    display: flex;            /* Kích hoạt chế độ Flexbox */
+    align-items: center;      /* Căn DỌC (Trên - Dưới) */
+    justify-content: left;    /* Căn NGANG (Trái - Phải) */
+}
+.song-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0; /* Không cho ảnh bị méo */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+.song-stt, .song-time{
+    text-align: center;
+    justify-content: center;
+}
+.song-artist {
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;      /* Cấm xuống dòng */
+    overflow: hidden;         /* Ẩn phần chữ bị thừa ra */
+    text-overflow: ellipsis;  /* Thêm dấu "..." vào cuối nếu chữ quá dài */
+}
+.song-title {
+    margin-left: 10px;
+    font-weight: 500;
+    white-space: nowrap;      /* Cấm xuống dòng */
+    overflow: hidden;         /* Ẩn phần chữ bị thừa ra */
+    text-overflow: ellipsis;  /* Thêm dấu "..." vào cuối nếu chữ quá dài */
+}
 table {
     width: 100%;
     border-collapse: collapse;
     color: var(--text-gray);
+    table-layout: fixed;
 }
-th {
-    text-align: left;
-    border-bottom: 1px solid #ffffff20;
-    padding-bottom: 10px;
+.col-stt{
+    width: 10%;
 }
+.col-song{
+    width: 45%;
+}
+.col-artist{
+    width: 40%;
+}
+.col-time{
+    width: 5%;
+}
+/*th {*/
+/*    text-align: left;*/
+/*    border-bottom: 1px solid #ffffff20;*/
+/*    padding-bottom: 10px;*/
+/*}*/
 td {
     padding: 12px 0;
     cursor: pointer;
 }
+
 tr:hover {
     background-color: #ffffff10;
     color: white;
+    cursor: pointer;
 }
 tr:hover td:first-child {
     color: var(--primary);
@@ -206,4 +256,31 @@ tr:hover td:first-child {
     height: 100%;
     background: var(--primary);
     border-radius: 2px;
+}
+tr.active-song td {
+    background-color: #ffffff30; /* Nền sáng hơn hover một chút */
+    color: #00d2d3;              /* Đổi chữ sang màu xanh ngọc cho nổi */
+    font-weight: bold;           /* Chữ đậm lên */
+}
+/* --- TÙY CHỈNH THANH CUỘN (SCROLLBAR) --- */
+
+/* 1. Thiết lập độ rộng của thanh cuộn */
+::-webkit-scrollbar {
+    width: 8px; /* Mỏng thôi cho đẹp (Mặc định là khoảng 17px) */
+}
+
+/* 2. Phần nền (Track) -> Cho trong suốt hoàn toàn */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 3. Phần thanh trượt (Thumb) -> Màu trắng mờ */
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1); /* Màu trắng, độ trong suốt 10% */
+    border-radius: 10px; /* Bo tròn 2 đầu */
+}
+
+/* 4. Khi di chuột vào thanh trượt -> Sáng lên một chút */
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
 }

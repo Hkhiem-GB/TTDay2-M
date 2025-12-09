@@ -3,17 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>V-Pop Music</title>
+    <title>HoKa Music</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <aside class="sidebar-left">
-            <div class="logo">LIST<span style="color:var(--primary)"> ROSÉ</span></div>
+            <div class="logo">MUSIC WITH<span style="color:var(--primary)"> HOKA</span></div>
             <ul class="menu">
-                <li class="active"><i class="fas fa-home"></i> Trang Chủ</li>
-                <li><i class="fas fa-search"></i> Tìm Kiếm</li>
+                <li id="home-btn" class="active"><i class="fas fa-home"></i> Trang Chủ</li>
                 <li><i class="fas fa-libraly"></i> Thư Viện</li>
             </ul>
 
@@ -31,10 +30,19 @@
         </aside>
         <main class="main-content">
             <header class="top-bar">
-                <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
-                <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+<!--                <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>-->
+<!--                <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>-->
                 <div class="user-profile">Lý Hoàng Khiêm</div>
             </header>
+
+            <div class="search-container" style="margin-bottom: 20px; display: flex; gap: 10px;">
+            <input type="text" id="search-input" placeholder="Nhập tên bài hát (Sơn Tùng, Mono...)"
+                   style="flex: 1; padding: 12px; border-radius: 30px; border: none; outline: none; background: #ffffff20; color: white;">
+            <button id="search-btn"
+                    style="padding: 10px 25px; border-radius: 30px; border: none; background: var(--primary); font-weight: bold; cursor: pointer;">
+                Tìm kiếm
+            </button>
+    </div>
 
             <div class="playlist-header">
                 <img src="https://e0.pxfuel.com/wallpapers/425/677/desktop-wallpaper-rose-blackpink-kpop.jpg" alt="Rosé">
@@ -49,10 +57,10 @@
                 <table>
                     <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Tên Bài Hát</th>
-                        <th>Nghệ sĩ</th>
-                        <th><i class="far fa-clock"></i></th>
+                        <th class="col-stt">#</th>
+                        <th class="col-song">Tên Bài Hát</th>
+                        <th class="col-artist">Nghệ sĩ</th>
+                        <th class="col-time"><i class="far fa-clock"></i></th>
                     </tr>
                     </thead>
                     <tbody id="song-list-body">
@@ -77,6 +85,8 @@
                 <h4>Lời bài hát</h4>
                 <p id="np-lyrics">Chưa có bài hát nào được chọn.</p>
             </div>
+
+            <audio id="audio-player" style="display: none;"></audio>
 
             <div class="player-controls">
                 <div class="control-buttons">

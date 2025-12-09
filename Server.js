@@ -28,10 +28,12 @@
 const express = require('express');
 const mongoose = require('mongoose'); // Gọi thư viện Mongoose
 const app = express();
+const axios = require('axios');
 const port = 3000;
 
 // Cấu hình thư mục public chứa HTML/CSS/Anh
 app.use(express.static('public'));
+app.use(express.json());
 
 // --- PHẦN KẾT NỐI MONGODB ---
 // 127.0.0.1:27017 là địa chỉ mặc định của MongoDB trên máy cá nhân
@@ -96,6 +98,36 @@ app.get('/api/seed', async (req, res) => {
 
     await Song.insertMany(sampleSongs);
     res.send("Đã nạp nhạc vào Database thành công! Hãy quay lại trang chủ.");
+});
+
+// 3. (MỚI) API TÌM KIẾM ONLINE TỪ ITUNES
+// Cách gọi: http://localhost:3000/api/search-online?keyword=Rose
+app.get('/api/search-online', async (req, res) => {
+    try {
+        const keyword = req.query.keyword || 'Rosé';
+
+        // Gọi sang server của Apple
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(keyword)}&limit=100&media=music`;
+        console.log("Đang tìm kiếm online: " + keyword);
+
+        const response = await axios.get(url);
+
+        // Lọc dữ liệu trả về cho gọn
+        const songs = response.data.results.map(item => ({
+            title: item.trackName,
+            artist: item.artistName,
+            image: item.artworkUrl100,
+            duration: item.trackTimeMillis,
+            audio: item.previewUrl,
+            lyrics: "Lời bài hát đang cập nhật..."
+        }));
+
+        res.json(songs);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Lỗi khi gọi API Apple" });
+    }
 });
 
 app.listen(port, () => {
